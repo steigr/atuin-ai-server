@@ -35,6 +35,22 @@ defines it on Linux, where it is the Docker bridge rather than loopback. Ollama
 only listens on loopback by default, so on Linux start it with
 `OLLAMA_HOST=0.0.0.0`, and keep port 11434 off the public network.
 
+## Logging
+
+Set `LOG_FORMAT` to choose the log output format:
+
+- `text` (default): one human-readable line per entry.
+- `json`: one JSON object per line, with `time`, `level`, `message` and
+  `logger`.
+- `ecs`: one [Elastic Common Schema](https://www.elastic.co/guide/en/ecs/current/index.html)
+  JSON object per line, with `@timestamp`, `log.level`, `message`,
+  `log.logger`, `log.origin.*`, `ecs.version` and `service.name`.
+
+In both JSON formats, the engine's `[scope] event key=value ...` lines are
+also broken out into fields: `scope`/`event`/`fields` for `json`, and
+`event.dataset`/`event.action`/`labels` for `ecs`. Values are kept as
+strings. Any other value fails startup with an error.
+
 ## Limitations
 
 - Chat-completions APIs only. Models that are exclusively served via OpenAI's
