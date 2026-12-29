@@ -10,9 +10,14 @@
 ARG ELIXIR_VERSION=1.18.3
 ARG OTP_VERSION=27.3.4.13
 ARG DEBIAN_VERSION=bookworm-20260610-slim
+# The runner tracks its own, newer bookworm snapshot: hexpm only publishes
+# builder images for some snapshots, and the runner ships to users, so it
+# should carry the latest security updates. Same Debian release (and glibc),
+# so the release built on the older snapshot runs unchanged.
+ARG RUNNER_DEBIAN_VERSION=bookworm-20261218-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
-ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
+ARG RUNNER_IMAGE="debian:${RUNNER_DEBIAN_VERSION}"
 
 FROM ${BUILDER_IMAGE} AS builder
 
